@@ -55,6 +55,14 @@ h1 span,h2 span{color:var(--blue)}
 .mic{margin-right:-6px;color:#506986}
 .mic[aria-pressed=true]{background:#ffe3e0;color:#af1910}
 .hints{gap:9px;margin-top:13px;flex-wrap:wrap}
+.ask{position:relative}
+.ai-hint{display:none}
+#ask:focus-within + .ai-hint{display:block;position:absolute;top:calc(100% + 8px);left:0;color:#213b58;background:#f6fbfff5;padding:5px 10px;font-size:.8125rem;border-radius:9px}
+.progress{font-size:.95rem;color:#44607f}
+@media (prefers-reduced-motion:no-preference){
+  .progress{animation:breathe 1s ease-in-out alternate infinite}
+  @keyframes breathe{to{opacity:.65}}
+}
 .hints button,.suggestions button{border-radius:100px;border:1px solid #a7c4dc;background:#f7fcffed;font-weight:540;font-size:.89rem;letter-spacing:-.015em;padding:7px 14px;white-space:nowrap}
 .hints button:hover,.suggestions button:hover{background:#fff;border-color:#6594e2;transform:translateY(-2px)}
 .meet{position:absolute;right:16%;width:15%;top:31%;height:57%;border-radius:44%}

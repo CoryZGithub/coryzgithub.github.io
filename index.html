@@ -63,10 +63,11 @@
       <div class="ask">
         <form class="composer" id="ask" role="search" aria-label="Ask about Cory">
           <img src="/bot.svg" width="35" height="35" alt="">
-          <input aria-label="Ask my portfolio assistant" maxlength="400" placeholder="Ask my assistant…" autocomplete="off">
+          <input aria-label="Ask my portfolio assistant" maxlength="400" placeholder="Ask my AI assistant…" aria-describedby="ask-info" autocomplete="off">
           <button type="button" class="mic icon" aria-label="Speak a question" hidden><svg><use href="#mic"/></svg></button>
           <button class="send" aria-label="Send question"><svg><use href="#send"/></svg></button>
         </form>
+        <div class="ai-hint" id="ask-info">AI uses your question and recent chat. Leave out private details.</div>
         <div class="hints" aria-label="Suggested questions">
           <button>Your tech stack?</button>
           <button>Favorite project?</button>
@@ -156,7 +157,7 @@
         <button type="button" class="mic icon" aria-label="Speak a question" hidden><svg><use href="#mic"/></svg></button>
         <button class="send" aria-label="Send message"><svg><use href="#send"/></svg></button>
       </form>
-      <div class="fine"><span>Answers use public information only.</span><button id="clear">Clear chat</button></div>
+      <div class="fine"><span>AI uses your question and recent chat. Leave out private details.</span><button id="clear">Clear chat</button></div>
     </div>
   </div>
 </dialog>

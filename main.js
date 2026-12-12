@@ -1,12 +1,14 @@
 import { facts, links } from './knowledge.js';
 import { answerLocally } from './retrieve.js';
+import { answerQuestion } from './chat.js';
 
 const $ = s => document.querySelector(s);
 const dialog = $('#chat'), log = $('.log'), suggestions = $('.suggestions');
 const homeInput = $('#ask input'), chatInput = $('#chat input');
 const menu = $('.menu'), nav = $('#nav');
 const speech = window.speechSynthesis;
-let topic = null, timer, recognizer, reading;
+let topic = null, timer, recognizer, reading, pending;
+const history = [];
 function element(tag, label, style) {
   const node = document.createElement(tag);
   if (label) node.textContent = label;
@@ -86,12 +88,16 @@ function showAnswer({id,answer,sources,next}) {
   suggestions.replaceChildren();
   for(const key of next.slice(0,2)) {
     const button=element('button',facts[key].ask);
-    button.onclick=()=>ask(facts[key].ask);
+    button.onclick=()=>ask(facts[key].ask,true);
     suggestions.append(button);
   }
   requestAnimationFrame(()=>log.scrollTop=log.scrollHeight);
 }
 function welcome() {
+  pending?.abort();
+  pending=null;
+  $('#chat .send').disabled=false;
+  history.length=0;
   topic=null;
   log.replaceChildren();
   showAnswer({id:null,answer:"Hi! I’m Cory’s portfolio assistant. Ask me about a project, his experience, or how to reach him.",sources:[],next:['projects','experience']});
@@ -101,19 +107,38 @@ function openChat() {
   if(!log.children.length) welcome();
   chatInput.focus({preventScroll:true});
 }
-function ask(text) {
+async function ask(text, suggested=false) {
   const question=text.trim();
   stopReading();
   recognizer?.abort();
   openChat();
-  if(!question) return;
+  if(!question || pending) return;
   homeInput.value=chatInput.value='';
   log.append(element('div',question,'question message'));
-  showAnswer(answerLocally(question,topic));
+  let result;
+  if(suggested) {
+    result=answerLocally(question,topic);
+  } else {
+    const controller=new AbortController();
+    pending=controller;
+    $('#chat .send').disabled=true;
+    suggestions.replaceChildren();
+    const progress=element('div','Checking Cory’s profile…','message progress');
+    log.append(progress);
+    log.scrollTop=log.scrollHeight;
+    result=await answerQuestion(question,topic,history,controller.signal);
+    if(controller!==pending) return;
+    progress.remove();
+    pending=null;
+    $('#chat .send').disabled=false;
+  }
+  history.push({question,answer:result.answer});
+  if(history.length>2) history.shift();
+  showAnswer(result);
 }
 $('.meet').onclick=openChat;
 for (const button of document.querySelectorAll('.hints button,[data-question]')) {
-  button.onclick=()=>ask(button.dataset.question || button.textContent);
+  button.onclick=()=>ask(button.dataset.question || button.textContent,true);
 }
 for(const form of document.querySelectorAll('.composer')) {
   form.onsubmit=event=>{
@@ -124,6 +149,15 @@ for(const form of document.querySelectorAll('.composer')) {
 $('.close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog) dialog.close()};
 dialog.onclose=()=>{
+  if(pending) {
+    pending.abort();
+    pending=null;
+    $('#chat .send').disabled=false;
+    const progress=log.querySelector('.progress');
+    const last=progress?.previousElementSibling;
+    progress?.remove();
+    if(last) showAnswer(answerLocally(last.textContent,topic));
+  }
   stopReading();
   recognizer?.abort();
   $('.notice').textContent='';

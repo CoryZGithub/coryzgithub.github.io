@@ -146,7 +146,7 @@ export const facts = {
   site: {
     ask: "How does this site work?",
     matches: "this site|website|this portfolio|this bot|this chatbot|this assistant|who built this page|how do you work|how were you built|what powers you|how do you answer questions|how are you hosted|who made you|how did you make this|how does this chat work",
-    answer: "This portfolio is a static site on GitHub Pages. A small text classifier matches questions to answers from Cory’s résumé and project notes in your browser. The chat doesn’t need a server to wake up. Voice features depend on your browser.",
+    answer: "This portfolio is a static site on GitHub Pages. A serverless AI assistant answers free-form questions using Cory’s résumé and project notes. Suggested questions work in your browser, and a local classifier keeps chat available if the service is offline. Voice features depend on your browser.",
     sources: ["github"], next: ["copilot", "stack"]
   },
   scoring: {
