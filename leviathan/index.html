@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07122b">
-<title>Leviathan · Cory Zastoupil</title>
+<title>Leviathan II &middot; Tampa After Dark · Cory Zastoupil</title>
 <meta name="description" content="Guide a celestial manta over Tampa Bay in a real-time Three.js experience by Cory Zastoupil.">
 <link rel="canonical" href="https://coryzastoupil.dev/leviathan/">
 <meta property="og:image" content="https://coryzastoupil.dev/leviathan/bay.webp">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="./bay.css?v=soar3">
-<script type="module" src="./bay.js?v=midnight1"></script>
+<link rel="stylesheet" href="./bay.css?v=afterdark1">
+<script type="module" src="./bay.js?v=afterdark1"></script>
 </head>
 <body>
 <canvas id="world" tabindex="-1" aria-label="A robot overlooks Tampa Bay at sunset. After dark, a luminous manta rises from the water."></canvas>
@@ -23,8 +23,8 @@
   </div>
 </header>
 <main hidden>
-  <div class="kicker"><i></i> Tampa Bay &nbsp; / &nbsp; Florida</div>
-  <h1>Leviathan</h1>
+  <div class="kicker"><i></i> Tampa Bay &nbsp; / &nbsp; After Dark</div>
+  <h1>Leviathan <sup>II</sup></h1>
   <div class="launch">
   <a class="takeoff" href="#takeoff"><svg viewBox="0 0 24 24"><path d="M2 12Q10 8 12 3Q14 8 22 12Q14 12 12 21Q10 12 2 12Z" fill="currentColor"/></svg><span class="standard">Fly Tampa</span><span class="motion-choice">Play takeoff</span></a>
   <button id="begin" disabled><svg viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z" fill="currentColor"/></svg><span>Loading the bay…</span></button>
@@ -40,7 +40,8 @@
   <label id="orbitLabel"><input type="checkbox" id="free"> Orbit camera</label>
   <p id="orbitHelp">Drag to look around in orbit mode. Otherwise, move your pointer or touch the sky to guide the manta.</p>
   <div id="flightHelp" hidden>
-    <p>Drag to turn, climb or dive. On a keyboard use A and D to turn, W and S to climb and dive, or the arrow keys. Hold Shift to boost. Press Space to hover or R to reset.</p>
+    <p>Drag to turn, climb or dive. On a keyboard use A and D to turn, W and S to climb and dive, or the arrow keys. Hold Shift to boost. Press H to hover or R to reset. Press Space for Resonance. The wave recharges in eight seconds.</p>
+    <p>Press T or tap the sky name to cycle through Midnight, Golden hour, Florida storm, Dreamscape and Blue hour. Climb through the clouds above 290 m. Turn on sound to hear the harbor.</p>
     <p>Open Places with M to choose a view. At a landmark, press Resume to fly. The manta clears rooftops automatically and turns back at the edge of the map.</p>
     <button id="replayTakeoff" class="takeoff" hidden>Replay takeoff</button>
     <p class="credits">A stylized downtown using simplified and adjusted
@@ -68,17 +69,18 @@
     <a href="#journey" title="Return to the guided journey"><svg viewBox="0 0 24 24"><path d="M20 7H8a5 5 0 0 0 0 10h10M15 2l5 5-5 5"/></svg>Journey</a>
     <a id="berth" href="#port">Port</a>
     <button id="destinations" title="Choose a landmark (M)" aria-haspopup="dialog" aria-controls="places" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg>Places</button>
-    <button id="day" title="Change time of day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></svg><span>Midnight</span></button>
+    <button id="day" title="Change sky and weather (T)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></svg><span aria-live="polite">Midnight</span></button>
   </div>
   <div class="telemetry">
     <div class="compass"><canvas id="radar" width="260" height="260" aria-label="Flight map, north up"></canvas><b>N</b></div>
     <div><strong id="place">Hillsborough River</strong>
     <div class="readings"><span id="alt" aria-label="Altitude"></span><i></i><span id="velocity" aria-label="Speed"></span></div></div>
   </div>
-  <div id="guide"><span>Drag to steer</span><span class="desktop"> &middot; WASD or arrows &middot; Shift to boost</span></div>
+  <div id="guide"><span>Drag to steer</span><span class="desktop"> &middot; WASD or arrows &middot; Shift to boost &middot; Space to pulse</span></div>
   <div class="flightbuttons">
     <button id="homeFlight" aria-label="Reset flight" title="Reset flight (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button>
-    <button id="hover" title="Hover or resume (Space)">Hover</button>
+    <button id="pulse" title="Resonance (Space)" aria-label="Resonance (Space)" aria-keyshortcuts="Space"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M7.76 7.76a6 6 0 0 0 0 8.48m8.48 0a6 6 0 0 0 0-8.48M5 5a10 10 0 0 0 0 14m14 0a10 10 0 0 0 0-14"/></svg><span>Resonance</span></button>
+    <button id="hover" title="Hover or resume (H)">Hover</button>
     <button id="boost" title="Hold to boost (Shift)"><svg viewBox="0 0 24 24"><path d="m5 13 7-7 7 7m-14 6 7-7 7 7"/></svg>Boost</button>
   </div>
 </div>
