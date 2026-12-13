@@ -9,8 +9,8 @@
 <link rel="canonical" href="https://coryzastoupil.dev/leviathan/">
 <meta property="og:image" content="https://coryzastoupil.dev/leviathan/bay.webp">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="./bay.css?v=harbor2">
-<script type="module" src="./bay.js?v=harbor2"></script>
+<link rel="stylesheet" href="./bay.css?v=city3">
+<script type="module" src="./bay.js?v=city3"></script>
 </head>
 <body>
 <canvas id="world" tabindex="-1" aria-label="A robot overlooks Tampa Bay at sunset. After dark, a luminous manta rises from the water."></canvas>
@@ -40,7 +40,7 @@
   <p id="orbitHelp">Drag to look around in orbit mode. Otherwise, move your pointer or touch the sky to guide the manta.</p>
   <div id="flightHelp" hidden>
     <p>Drag to turn, climb or dive. On a keyboard use A and D to turn, W and S to climb and dive, or the arrow keys. Hold Shift to boost. Press Space to hover or R to reset.</p>
-    <p>The manta clears rooftops automatically and turns back at the edge of the map.</p>
+    <p>Open Places with M to choose a view. At a landmark, press Resume to fly. The manta clears rooftops automatically and turns back at the edge of the map.</p>
     <p class="credits">A stylized downtown using simplified and adjusted
       <a href="https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24" target="_blank" rel="noopener">USA Structures</a>
       by Oak Ridge National Laboratory and FEMA Geospatial Response Office
@@ -62,6 +62,7 @@
   <div class="flightbar">
     <a href="#journey" title="Return to the guided journey"><svg viewBox="0 0 24 24"><path d="M20 7H8a5 5 0 0 0 0 10h10M15 2l5 5-5 5"/></svg>Journey</a>
     <a id="berth" href="#port">Port</a>
+    <button id="destinations" title="Choose a landmark (M)" aria-haspopup="dialog" aria-controls="places" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg>Places</button>
     <button id="day" title="Change time of day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></svg><span>Blue hour</span></button>
   </div>
   <div class="telemetry">
@@ -76,6 +77,16 @@
     <button id="boost" title="Hold to boost (Shift)"><svg viewBox="0 0 24 24"><path d="m5 13 7-7 7 7m-14 6 7-7 7 7"/></svg>Boost</button>
   </div>
 </div>
+<dialog id="places" aria-labelledby="places-title">
+  <div class="directory">
+    <div class="directory-title">
+      <h2 id="places-title">Explore Tampa</h2>
+      <button class="dismiss" aria-label="Close map"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="overview"><canvas width="1048" height="752" aria-label="Downtown Tampa and the waterfront, north up"></canvas><span aria-hidden="true">N</span></div>
+    <nav aria-label="Fly to a place"></nav>
+  </div>
+</dialog>
 <div id="stick" hidden><i></i></div>
 <div id="fallback" hidden>WebGL 2 is unavailable. Here’s a glimpse of the flight.</div>
 <noscript>Enable JavaScript for the interactive journey.</noscript>
