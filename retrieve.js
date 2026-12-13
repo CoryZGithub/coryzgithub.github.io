@@ -5,7 +5,7 @@ import {classify, normalize} from './intent.js';
 const generic = (answer,next) => ({id:null,answer,next,sources:[]});
 const engineeringTopics = new Set(['approach','strengths','growth','agents','tools','review','outlook','preferred']);
 const ubotTopics = new Set(['hackathon','ubot','contribution']);
-const storyTopics = new Set(['enhancement','constraints','initiative','incident','tradeoff','regression','lesson']);
+const storyTopics = new Set(['initiative','incident','tradeoff','regression','lesson']);
 const careerTopics = new Set(['role','company','industries','priorities','career','environment','available']);
 const targetFields = /\b(robotics|health ?care|biotech|medical ai|embodied ai|autonomous systems|clinical workflows|diagnostics)\b/;
 
@@ -38,19 +38,6 @@ function storyTopic(text,subject) {
   if (/\b(production (issues?|incidents?|failures?|bugs?|problems?)|missing (jobs|records)|misrout\w*|dropped jobs|null reference|hardest bug|toughest bug)\b/.test(text)) return 'incident';
   if (/\b(initiative|without (being asked|permission|a ticket)|self starter|unprompted|proactive automation)\b/.test(text)) return 'initiative';
   if (/\b(voting app|image comparison|sqlc vs|go (over|instead of|vs) node|(technical|engineering|architecture|architectural) trade ?offs?)\b/.test(text)) return 'tradeoff';
-  if (/\b(vendor (connection )?limits|legacy (ledger|billing)|bounded concurrency|tenant billing|concurrent files)\b/.test(text)) return 'constraints';
-  if (/\b(sonera|vendor transfers|enhancement)\b/.test(text) && /\b(tenants?|isolation|isolate|leaks?|concurrency)\b/.test(text)) return 'constraints';
-  const soneraContext = ['sonera','billing','enhancement','constraints'].includes(subject);
-  if (/\bpython\b/.test(text) && (soneraContext || /\b(sonera|billing)\b/.test(text))) return 'enhancement';
-  if (soneraContext && /\b((same|one) (system|project|platform)|separate (systems|projects)|fit together|components|part of that system|how (do|did) they connect)\b/.test(text)) return 'enhancement';
-  if (subject==='billing' && /\b(what was the impact|how much time|how much (did|was))\b/.test(text)) return 'billing';
-  if (/\b(40 hours|400 jobs|100 (client )?accounts)\b/.test(text)) return 'billing';
-  if (/\b(biggest automation|data enhancement|self service|24 7|90 (percent|reduction)|soneras clients|vendor file transfers)\b/.test(text)) return 'enhancement';
-  if (subject==='enhancement' || subject==='constraints') {
-    if (/\b(isolation|tenants?|concurrency|queuing|bursty traffic|limits|ledger|hardest part|what made it)\b/.test(text) ||
-        /\bhow\b.*\bbilling\b/.test(text)) return 'constraints';
-    if (/\b(what was the impact|how much faster|what changed|which technologies|what was the (tech )?stack)\b/.test(text)) return 'enhancement';
-  }
   if (subject==='incident' && /\b(root cause|fix it|fix that|how did he solve|what caused|how did he find)\b/.test(text)) return 'incident';
   if (subject==='tradeoff' && /\b(why .*go|why go|why sqlc|give up|why not node)\b/.test(text)) return 'tradeoff';
   return null;
@@ -118,6 +105,7 @@ export function answerLocally(question, previous) {
     return reply(facts[subject].next[0]);
   if (/\b(gpa|graduation date|marital|favorite (language|food|anime|movie|color|game)|references|proprietary|confidential)\b/.test(clean)) return unknown();
   if (/\b(visa|sponsorship|work authorization|authorized to work|start date|notice period|start work|when can .{1,8} start|non ?negotiables?|deal ?breakers?|must haves?|relocation (package|assistance)|travel requirements)\b/.test(clean)) return unknown();
+  if (/\bsonera\b/.test(clean) && /\b(tenants?|isolation|internal details|ledger|billing|file processing|self service|vendor limits)\b/.test(clean)) return unknown();
   const career = careerTopic(clean);
   if (career==='industries' && targetFields.test(clean) &&
       /\b(experience|background|worked|built|employed|projects|expertise)\b/.test(clean))
@@ -146,12 +134,12 @@ export function answerLocally(question, previous) {
   if (/\b(sets (him|you|cory) apart|makes (him|you|cory) different|makes (him|you|cory) stand out)\b/.test(clean)) return reply('hire');
   if (/\b(good fit|best fit|strong candidate|what sets him apart|what is special about him)\b/.test(clean)) return reply('hire');
   if (/\b(how long|how many years)\b/.test(clean)) return reply("experience");
-  if (/\b(what does (he|cory) do at|at) sonera\b/.test(clean) && !/billing|automat|api|time/.test(clean)) return reply("sonera");
+  if (/\b(what does (he|cory) do at|at) sonera\b/.test(clean) && !/automat|api|time/.test(clean)) return reply("sonera");
   if (/\b(at amhr|at his (previous|prior) job|before (sonera|his current|your current|his latest)|previous employer)\b/.test(clean)) return reply("amhr");
   if (/\b(this site|this website|this assistant|this bot|this chat|this portfolio|this chatbot)\b/.test(clean)) return reply("site");
   if (/\b(python|fastapi)\b/.test(clean) && /\b(made|built|build|project|example|use)\b/.test(clean))
     return {...reply('copilot'),answer:"Cory built the backend for AccountCopilot in Python with FastAPI. It handles signed sessions, account lookups in SQLite, and verification of citations against retrieved help articles."};
-  if (/\b(c#|\.net|azure|sql server)\b/.test(clean) && /\b(made|built|build|project|example|use|experience|worked)\b/.test(clean)) return reply('billing');
+  if (/\b(c#|\.net|azure|sql server)\b/.test(clean) && /\b(made|built|build|project|example|use|experience|worked)\b/.test(clean)) return reply('stack');
   if (/\b(tech stack|languages|frameworks|technologies|the stack)\b/.test(clean) && !/\b(it|that|used|project|copilot|accountcopilot|anime)\b/.test(clean)) return reply("stack");
   if (/\b(stack|language|tools|built with|technologies|what tech|made with|built in)\b/.test(clean)) {
     const focus = /anime|tier list/.test(clean) ? 'anime' : /copilot/.test(clean) ? 'copilot' : subject;
@@ -169,7 +157,7 @@ export function answerLocally(question, previous) {
   if (/\b(test|tests|tested|evals|benchmark|evaluate)\b/.test(clean) && /copilot/.test(clean)) return reply('tests');
   if (/\b(citations|retrieval|rag|grounded|sources|trace|hybrid)\b/.test(clean)) return reply("rag");
   if (/\b(guardrails?|permissions?|isolation|separate|security|safe|tenants?)\b/.test(clean)) return reply('isolation');
-  if (/\b(billing|automated|automation|40 hours|pipeline)\b/.test(clean) && !/copilot/.test(clean)) return reply('billing');
+  if (/\b(automate|automated|automation)\b/.test(clean) && !/copilot/.test(clean)) return reply('initiative');
   if (/\b(ai|machine learning|llm) (experience|work|projects?)\b/.test(clean)) return reply('ai');
   if (/\b(favorite|best|favourite|featured) project\b/.test(clean)) return reply('copilot');
   if (/\b(projects|what (did|have|has) (you|he|cory) (built|made|build))\b/.test(clean) && !/sonera|amhr/.test(clean)) return reply("projects");

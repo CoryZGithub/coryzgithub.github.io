@@ -17,7 +17,6 @@ document.addEventListener('click',e=>{
   const event=destinations.get(e.target.closest('a')?.href);
   if(event) track(event);
 });
-$('#automation details').addEventListener('toggle',e=>{if(e.target.open) track('case_study')});
 if(document.visibilityState==='visible') track('view');
 else document.addEventListener('visibilitychange',function onVisible(){
   if(document.visibilityState!=='visible') return;

@@ -16,7 +16,7 @@ export const facts = {
   bio: {
     ask: "Who is Cory?",
     matches: "who is cory|who are you|tell me about yourself|about him|about cory|summarize cory|introduce yourself|introduction|background|overview|elevator pitch|what do you do|what does he do|what does cory do|what kind of work does cory do|what does he do for a living|what is his profession|what is his specialty|give me a summary|describe him|who is this guy|who am i talking to|cory zastoupil|tell me about you",
-    answer: "Cory Zastoupil is a software engineer in Tampa who builds systems that take repetitive work off people’s plates. At Sonera he automated billing and data enrichment, saving over 40 hours a week. He also built AccountCopilot, an AI assistant that explains sample invoices and shows its sources.",
+    answer: "Cory Zastoupil is a software engineer in Tampa who builds systems that take repetitive work off people’s plates. He also built AccountCopilot, an AI assistant that explains sample invoices and shows its sources.",
     sources: ["resume", "copilot"], next: ["strengths", "motivation", "experience"]
   },
   motivation: {
@@ -35,7 +35,7 @@ export const facts = {
     ask: "What’s he proudest of?",
     matches: "most proud|proudest achievement|what is he proud of|what are you most proud of|proudest project|what gave him confidence|ownership|taking the lead|taking initiative|ambiguous problems|end to end ownership",
     answer: "Cory is especially proud of automating how data moves in and out of systems serving enterprise clients. Seeing how much work he could take off his team’s plate gave him the confidence to lead projects without a clear solution and start building more of his own ideas after hours.",
-    sources: ["resume"], next: ["enhancement", "initiative"]
+    sources: ["resume"], next: ["initiative", "learning"]
   },
   teamwork: {
     ask: "What’s he like to work with?",
@@ -157,7 +157,7 @@ export const facts = {
     ask: "Why is he considering a move from Sonera?",
     matches: "why leave sonera|why is he leaving|why change jobs|why are you looking for a new role",
     answer: "At Sonera, Cory has built and supported enterprise systems across SQL Server, Azure and third-party integrations. His role splits his time between support administration and engineering. He’s looking for a position where he can focus full time on designing and shipping software and applied AI systems.",
-    sources: ["email"], next: ["billing", "role"]
+    sources: ["email"], next: ["sonera", "role"]
   },
   compensation: {
     ask: "What are his compensation expectations?",
@@ -168,8 +168,8 @@ export const facts = {
   hire: {
     ask: "Why hire Cory?",
     matches: "why hire you|why hire cory|why should i hire|why should we hire|why cory|why him|good fit|stand out|strength|unique|proud of|best achievement|biggest achievement|career highlight|accomplishment|impress|impact|success|most impressive|strongest|what makes you|what makes him a great developer|what sets him apart|how is he different|strong candidate|value to our team|biggest win|biggest challenge|hardest problem|most proud|sell me|good candidate|qualified",
-    answer: "Cory notices when a team keeps losing time to the same problem and takes responsibility for fixing it. At Sonera, he automated billing and data enrichment across four vendors, saving over 40 hours a week. He also keeps up with new tools and shows teammates how to use them in their own work.",
-    sources: ["resume"], next: ["approach", "teamwork", "billing"]
+    answer: "Cory notices when a team keeps losing time to the same problem and takes responsibility for fixing it. At Sonera, he brought two support teams into a shared Zendesk environment after a merger. He also keeps up with new tools and shows teammates how to use them in their own work.",
+    sources: ["resume"], next: ["approach", "teamwork", "support"]
   },
   approach: {
     ask: "How does he tackle a new problem?",
@@ -181,7 +181,7 @@ export const facts = {
   strengths: {
     ask: "What can he own from day one?",
     matches: "strongest technical skills|technical strengths|strongest skills|core strengths|day one|day 1|what can he own|system design|system architecture|architecture skills|cross layer debugging|root cause|troubleshoot|production debugging|service boundaries|technical ownership",
-    answer: "Give Cory a process that keeps breaking between teams or systems. He can trace where it fails, agree on what a fix needs to accomplish, and own the design through rollout. At Sonera, his work across four vendors cut turnaround from hours to minutes.",
+    answer: "Give Cory a process that keeps breaking between teams or systems. He can trace where it fails, agree on what a fix needs to accomplish, and own the design through rollout. He has traced production issues across APIs, SQL Server and Azure services.",
     technical: "Cory designs relational schemas, API contracts, access controls and recovery paths. For a failure spanning a webhook, a database and a screen, he reproduces the problem and checks what crossed each boundary to isolate where the result first went wrong.",
     sources: ["resume"], next: ["initiative", "incident"]
   },
@@ -201,40 +201,20 @@ export const facts = {
   stack: {
     ask: "What’s his tech stack?",
     matches: "tech stack|technology stack|your stack|languages|frameworks|code stack|what tech|what does he know|what can you code|what is he good at|what does he work with|tools does he use|skills|programming|technologies|code in|coding|expertise|proficient|typescript|javascript|react|nextjs|next js|python|c#|.net|java|fastapi|frontend|front end|backend|back end|full stack|nodejs|express|databases|sql|docker|aws|azure|cloud experience|technical skills|tech does",
-    answer: "At Sonera, Cory used Python for self-service file processing and C#/.NET for billing in the same Azure system. He also used React, TypeScript and SQL Server. AccountCopilot pairs Next.js with Python, FastAPI and SQLite. His background also includes PostgreSQL, Go, C and C++.",
+    answer: "Cory has worked with Python, C#/.NET, React, TypeScript, SQL Server and Azure. AccountCopilot pairs Next.js with Python, FastAPI and SQLite. His background also includes PostgreSQL, Go, C and C++.",
     sources: ["resume", "github"], next: ["preferred", "agents"]
   },
   experience: {
     ask: "Where has he worked?",
     matches: "experience|work history|previous jobs|career|years|work experience|where has he worked|where have you worked|how long have you been a software engineer|how long has he been coding|how many years of experience|how long have you been in tech|experience level|employment dates|past work|professional|jobs|employers|work background|employment|history|previous role|companies",
-    answer: "Cory has been a software engineer at Sonera since 2024, working on billing automation, APIs, and enterprise support. In 2022–2023 he worked at AMHR as a software engineer and AI researcher, building research tools and studying language model reasoning.",
+    answer: "Cory has been a software engineer at Sonera since 2024, working on internal tools, APIs and enterprise support. In 2022–2023 he worked at AMHR as a software engineer and AI researcher, building research tools and studying language model reasoning.",
     sources: ["resume", "linkedin"], next: ["sonera", "amhr", "education"]
   },
   sonera: {
     ask: "What does he do at Sonera?",
     matches: "sonera|current employer|current job|current role|where does he work|where do you work|where does cory work|day job|who does he work for|who do you work for|what are you working on|current company|job title",
-    answer: "At Sonera, Cory builds automation for billing and data enrichment. He also handles production API escalations for enterprise clients and built workflows connecting tools like Zendesk, Salesforce, and HubSpot.",
-    sources: ["resume"], next: ["billing", "support", "stack"]
-  },
-  billing: {
-    ask: "How did he save 40 hours?",
-    matches: "automate|automation|automated|billing pipeline|data enrichment|save 40 hours|save time|40 hours|hours a week|vendor|how much time|time saved|save his team|saving time|how many hours|reduce costs|what did he do to cut turnaround|40+|manual work|400 jobs|turnaround|save 40|reconcile|efficiency|billing automation|time savings",
-    answer: "Cory connected self-service file processing in Python with C#/.NET billing in one system at Sonera. The system handles about 400 jobs a month across four vendors and 20 job types, and reconciles billing for 100 client accounts. Automating that work saves the team over 40 hours a week.",
-    sources: ["resume"], next: ["enhancement", "support", "contact"]
-  },
-  enhancement: {
-    ask: "What did he automate for Sonera’s clients?",
-    matches: "biggest automation achievement|self service|data enhancement|sonera platform|24 7|90 percent|client turnaround|manual handoffs|vendor file transfers|azure platform|file processing",
-    answer: "Cory built a system at Sonera that lets clients submit files around the clock. Its Python component checks files, manages vendor transfers and returns results. Its C#/.NET component automates billing for completed jobs. Cory says the switch from manual handoffs to self-service cut client turnaround time by over 90%.",
-    technical: "Python and C#/.NET power different components of the same Azure system at Sonera. The Python backend uses Azure SQL and Windows services on an Azure VM to track file processing and encrypted SFTP or FTPS transfers. The C#/.NET component automates billing. Middleware maps each completed job to the right client in the existing ledger.",
-    sources: [], next: ["constraints", "initiative"]
-  },
-  constraints: {
-    ask: "How did he handle vendor limits and billing?",
-    matches: "vendor limits|sftp limits|bounded concurrency|job queues|multi file concurrency|legacy ledger|tenant billing|legacy billing|vendor connections|bursty uploads",
-    answer: "A file could take over 20 minutes to process, and the vendor limited simultaneous connections. Cory queued uploads, tracked each job and limited how many ran at once. He also built a bridge that matched each completed job to the right customer in the existing billing system, avoiding a ledger rewrite.",
-    technical: "Cory tracked each job’s state and bounded concurrent transfers so bursts from multiple clients stayed within vendor connection limits. He kept tenant data separate through ingestion, transfer and callbacks. Middleware translated tenant identity and job completion events into entries in the legacy billing ledger.",
-    sources: [], next: ["enhancement", "tradeoff"]
+    answer: "At Sonera, Cory builds internal tools and works on enterprise integrations. He also handles production API escalations for enterprise clients and built workflows connecting tools like Zendesk, Salesforce, and HubSpot.",
+    sources: ["resume"], next: ["support", "incident", "stack"]
   },
   incident: {
     ask: "How did he track down missing jobs?",
@@ -246,9 +226,9 @@ export const facts = {
   initiative: {
     ask: "When did he take initiative without being asked?",
     matches: "initiative|proactive|self starter|unprompted|without permission|without being asked|before a ticket|workflow prototypes|internal tools|took the initiative|mcp integrations",
-    answer: "Cory noticed teammates repeatedly moving information between tickets, CRM records, documents and vendor files. He mapped where they lost time and showed leadership working tools, including a web interface for file transfers. The automation saved hours of recurring work and helped shape the larger Azure platform.",
-    technical: "Cory prototyped ticket routing fixes, CRM and document workflows, and a web interface for vendor FTPS transfers. He also prototyped MCP connections to Zendesk, Salesforce, DocuSign and SQL databases so an agent could handle routine lookups across systems.",
-    sources: [], next: ["enhancement", "tools"]
+    answer: "Cory noticed teammates repeatedly moving information between tickets, CRM records and documents. He mapped where they lost time and built working prototypes to show leadership how to simplify those handoffs.",
+    technical: "Cory prototyped ticket routing fixes and workflows connecting CRM records to documents. He also prototyped MCP connections to Zendesk, Salesforce, DocuSign and SQL databases so an agent could handle routine lookups across systems.",
+    sources: [], next: ["support", "tools"]
   },
   tradeoff: {
     ask: "Why did he choose Go for a voting app?",
