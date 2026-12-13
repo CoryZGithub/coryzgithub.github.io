@@ -38,7 +38,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/theme.js"></script>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=soar3">
   <script type="module" src="/main.js"></script>
 </head>
 <body>
@@ -108,10 +108,11 @@
     </div>
     <div class="projects">
       <article class="leviathan">
-        <a class="cover" href="/leviathan/?v=soar2#flight" aria-label="Start free flight in Leviathan">
+        <a class="cover" href="/leviathan/?v=soar3#takeoff" aria-label="Play the animated takeoff and start free flight in Leviathan">
           <video muted loop playsinline preload="none" poster="/leviathan/bay.webp" width="768" height="432" aria-label="A manta traced in constellations glides over Tampa Bay">
             <source src="/leviathan/flight.webm" type="video/webm">
           </video>
+          <span class="motion-choice" aria-hidden="true">▶ &nbsp; Play takeoff</span>
         </a>
         <div>
           <h3>Leviathan</h3>
@@ -120,8 +121,11 @@
             <p>I built the manta from curved cross sections. A wave travels from its body to each wingtip, and the same shader moves the particles that trail behind it. Open the layers menu during flight to see the wireframe.</p>
           </details>
           <ul class="tags"><li>Three.js</li><li>WebGL 2</li><li>GLSL</li><li>Web Audio</li></ul>
-          <div class="actions"><a class="button" href="/leviathan/?v=soar2#flight">Start free flight</a>
-            <a class="more" href="/leviathan/#journey">Watch the journey</a></div>
+          <div class="actions">
+            <a class="button" href="/leviathan/?v=soar3#takeoff">Start free flight<span class="motion-choice">With animated takeoff</span></a>
+            <a class="more motion-choice" href="/leviathan/?v=soar3#flight">Skip takeoff</a>
+            <a class="more" href="/leviathan/?v=soar3#journey">Watch the journey</a>
+          </div>
         </div>
       </article>
       <article>

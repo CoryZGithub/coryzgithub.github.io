@@ -102,6 +102,7 @@ h1 span,h2 span{color:var(--blue)}
 .projects .leviathan{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:inherit;align-items:center}
 .leviathan .cover{margin:0;background:#101634}
 .leviathan video{display:block;width:100%;height:100%;object-fit:cover}
+.leviathan .motion-choice{display:none}
 @media(max-width:800px){.projects .leviathan{grid-template-columns:1fr;gap:22px}}
 .cover img{position:absolute;top:12%;width:86%;left:7%;height:auto;min-height:88%;object-position:center top;object-fit:cover;border-radius:11px 11px 0 0;box-shadow:0 10px 35px #30366c42,0 0 0 1px #2c46841a;transition:transform .35s}
 .cover:hover img{transform:translateY(-2%) scale(1.025)}
@@ -325,4 +326,9 @@ dialog::backdrop{background:#091d3a77;backdrop-filter:blur(5px)}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   *{transition:none!important}
+  .leviathan .motion-choice{display:flex}
+  .leviathan .cover span{position:absolute;bottom:14px;left:14px;background:#08132ae6;color:#fff;border:1px solid #ffffff66;border-radius:30px;padding:8px 14px;font-size:.875rem;font-weight:600}
+  .leviathan .actions{flex-wrap:wrap;gap:14px 20px}
+  .leviathan .button{flex-direction:column;gap:0;height:52px;line-height:1.35}
+  .leviathan .button span{font-size:.75rem;font-weight:500}
 }

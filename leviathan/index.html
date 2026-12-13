@@ -9,8 +9,8 @@
 <link rel="canonical" href="https://coryzastoupil.dev/leviathan/">
 <meta property="og:image" content="https://coryzastoupil.dev/leviathan/bay.webp">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="./bay.css?v=city3">
-<script type="module" src="./bay.js?v=soar2"></script>
+<link rel="stylesheet" href="./bay.css?v=soar3">
+<script type="module" src="./bay.js?v=soar3"></script>
 </head>
 <body>
 <canvas id="world" tabindex="-1" aria-label="A robot overlooks Tampa Bay at sunset. After dark, a luminous manta rises from the water."></canvas>
@@ -26,9 +26,10 @@
   <div class="kicker"><i></i> Tampa Bay &nbsp; / &nbsp; Florida</div>
   <h1>Leviathan</h1>
   <div class="launch">
-  <a class="takeoff" href="#flight"><svg viewBox="0 0 24 24"><path d="M2 12Q10 8 12 3Q14 8 22 12Q14 12 12 21Q10 12 2 12Z" fill="currentColor"/></svg>Fly Tampa</a>
+  <a class="takeoff" href="#takeoff"><svg viewBox="0 0 24 24"><path d="M2 12Q10 8 12 3Q14 8 22 12Q14 12 12 21Q10 12 2 12Z" fill="currentColor"/></svg><span class="standard">Fly Tampa</span><span class="motion-choice">Play takeoff</span></a>
   <button id="begin" disabled><svg viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z" fill="currentColor"/></svg><span>Loading the bay…</span></button>
   </div>
+  <a class="motion-choice skip-takeoff" href="#flight">Skip takeoff</a>
 </main>
 <aside id="panel" hidden>
   <h2>Behind the scenes</h2>
@@ -58,7 +59,10 @@
   <input type="range" aria-label="Journey progress" min="0" max="1000" value="0" id="seek">
   <button id="restart" aria-label="Restart" title="Restart"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button>
 </footer>
-<div id="hint" hidden><a class="takeoff" href="#flight">Take flight <span aria-hidden="true">&#8599;</span></a></div>
+<div id="hint" hidden>
+  <a class="takeoff" href="#takeoff"><span class="standard">Take flight</span><span class="motion-choice">Play takeoff</span> <span aria-hidden="true">&#8599;</span></a>
+  <a class="motion-choice skip-takeoff" href="#flight">Skip takeoff</a>
+</div>
 <div id="hud" hidden>
   <div class="flightbar">
     <a href="#journey" title="Return to the guided journey"><svg viewBox="0 0 24 24"><path d="M20 7H8a5 5 0 0 0 0 10h10M15 2l5 5-5 5"/></svg>Journey</a>

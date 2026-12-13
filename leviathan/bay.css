@@ -43,6 +43,14 @@ aside input{accent-color:#54edff}
 .flying header :is(a,button){pointer-events:auto}
 #hint{pointer-events:auto;letter-spacing:normal;text-transform:none;text-shadow:none;font-size:14px}
 #hint .takeoff{padding:0 22px;min-height:44px}
+.motion-choice{display:none}
+@media(prefers-reduced-motion:reduce){
+  .takeoff .standard{display:none}
+  .motion-choice{display:flex}
+  .skip-takeoff{width:fit-content;justify-content:center;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 5px #061328}
+  #hint{display:flex;align-items:center;gap:16px}
+  .takeoff,#begin{transition:none}
+}
 #hud,#stick{position:fixed;z-index:2;pointer-events:none}
 #hud{inset:0;font-size:14px}
 #hud :is(button,a){pointer-events:auto;touch-action:none}
