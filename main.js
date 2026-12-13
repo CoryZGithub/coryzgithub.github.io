@@ -100,7 +100,7 @@ function welcome() {
   history.length=0;
   topic=null;
   log.replaceChildren();
-  showAnswer({id:null,answer:"Hi! I’m Cory’s portfolio assistant. Ask me about a project, his experience, or how to reach him.",sources:[],next:['projects','experience']});
+  showAnswer({id:null,answer:"Hi! Ask me about Cory’s projects, what he’s like to work with, or what he builds after hours.",sources:[],next:['projects','teamwork']});
 }
 function openChat() {
   if(!dialog.open) dialog.showModal();

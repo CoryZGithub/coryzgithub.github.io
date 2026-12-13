@@ -1,7 +1,7 @@
 import {facts} from './knowledge.js';
 
 export const normalize = text => text.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f'’]/g,'')
-  .replace(/c sharp/g,'c#').replace(/\bdot net\b/g,'.net').replace(/[^a-z\d.#]+/g,' ').replace(/\.(?!net)/g,' ').trim().replace(/ +/g,' ');
+  .replace(/c sharp/g,'c#').replace(/\bdot net\b/g,'.net').replace(/[^a-z\d.#+]+/g,' ').replace(/\.(?!net)/g,' ').trim().replace(/ +/g,' ');
 
 // A small nearest-neighbor text classifier. Whole words distinguish tools
 // like C# and SQL. Character trigrams let a misspelled question find a match.
