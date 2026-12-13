@@ -9,8 +9,8 @@
 <link rel="canonical" href="https://coryzastoupil.dev/leviathan/">
 <meta property="og:image" content="https://coryzastoupil.dev/leviathan/bay.webp">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="./bay.css?v=fly1">
-<script type="module" src="./bay.js?v=fly1"></script>
+<link rel="stylesheet" href="./bay.css?v=harbor2">
+<script type="module" src="./bay.js?v=harbor2"></script>
 </head>
 <body>
 <canvas id="world" tabindex="-1" aria-label="A robot overlooks Tampa Bay at sunset. After dark, a luminous manta rises from the water."></canvas>
@@ -45,7 +45,9 @@
       <a href="https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24" target="_blank" rel="noopener">USA Structures</a>
       by Oak Ridge National Laboratory and FEMA Geospatial Response Office
       (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>),
-      with roads and water from the <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2025.html" target="_blank" rel="noopener">U.S. Census Bureau, TIGER/Line 2025</a>.</p>
+      with simplified streets, parks, neighborhoods and additional buildings from
+      <a href="https://arcgis.tampagov.net/arcgis/rest/services/OpenData" target="_blank" rel="noopener">City of Tampa GIS</a>
+      and water from the <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2025.html" target="_blank" rel="noopener">U.S. Census Bureau, TIGER/Line 2025</a>.</p>
   </div>
   <button id="close">Close</button>
 </aside>
@@ -59,6 +61,7 @@
 <div id="hud" hidden>
   <div class="flightbar">
     <a href="#journey" title="Return to the guided journey"><svg viewBox="0 0 24 24"><path d="M20 7H8a5 5 0 0 0 0 10h10M15 2l5 5-5 5"/></svg>Journey</a>
+    <a id="berth" href="#port">Port</a>
     <button id="day" title="Change time of day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></svg><span>Blue hour</span></button>
   </div>
   <div class="telemetry">

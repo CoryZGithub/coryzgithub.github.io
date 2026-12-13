@@ -68,7 +68,7 @@ aside input{accent-color:#54edff}
 #stick i{width:27px;height:27px;border:2px solid white;background:#98f6ffd9;border-radius:50%}
 .credits a{display:inline;text-decoration:underline;color:#c6f7ff}
 @media(max-width:1120px){#guide{bottom:5vh;font-size:11px}#guide .desktop{display:none}}
-@media(max-width:860px){
+@media(max-width:1040px){
   .flightbar{top:calc(max(env(safe-area-inset-top),4vh) + 52px)}
   .flightbar :is(a,button){min-height:38px;font-size:12px;white-space:nowrap}
   #guide{bottom:22%;font-size:11px}
@@ -85,6 +85,8 @@ aside input{accent-color:#54edff}
   .flightbuttons{bottom:4vh}
 }
 @media(max-width:410px){
+  #hud .flightbar :is(a,button){padding:0 11px;font-size:12px;gap:6px}
+  .flightbar{gap:5px}
   .launch{gap:7px}#begin svg{display:none}
   .telemetry{left:13px}.flightbuttons{right:13px}
   .telemetry strong{display:block;max-width:110px}
