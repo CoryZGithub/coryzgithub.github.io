@@ -170,3 +170,22 @@ h1 sup{font-size:.35em;vertical-align:top;line-height:1.6;letter-spacing:-.09em;
   .telemetry{display:grid}
   #radar{width:55px}
 }
+.regions{grid-column:1/-1;display:flex;gap:5px;flex-wrap:wrap}
+.regions button{border-radius:25px;padding:0 14px;min-height:40px;font-size:14px;justify-content:center}
+.regions button[aria-pressed=true]{color:#aef8ff;background:#22556e80}
+.regions button:disabled{color:#9ba8b7;cursor:wait}
+#tour{margin-left:auto}
+#tour:enabled{color:#062331;background:#aefff6;font-weight:700}
+#tour:enabled:hover{background:#fff}
+#surveyStatus,#hud #guiding{position:fixed;z-index:4;left:50%;transform:translateX(-50%);width:max-content;max-width:95vw;background:#071732ea;color:#c6fdff;border:1px solid #8ee6ff75;border-radius:30px;font-size:13px}
+#surveyStatus{bottom:15%;padding:12px 20px}
+#hud #guiding{top:max(17vh,105px);gap:2px}
+#hud #guiding:hover{background:#203851}
+@media(max-width:550px){
+  .regions button{font-size:12px;padding:0 10px}
+  #tour{width:100%}
+}
+@media(max-width:1040px){#hud #guiding{top:calc(max(env(safe-area-inset-top),4vh) + 98px);min-height:35px}}
+@media(max-height:510px) and (max-width:1040px) and (min-width:700px){
+  #hud #guiding{top:calc(max(env(safe-area-inset-top),4vh) + 52px);right:var(--edge);left:auto;transform:none;min-height:34px}
+}
