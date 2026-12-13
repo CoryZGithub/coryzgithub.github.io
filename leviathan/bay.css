@@ -15,7 +15,7 @@ header button,footer button{justify-content:center;width:44px;background:#121a32
 #audio{width:auto;padding:0 18px;font-size:13px}
 button:hover,button[aria-expanded=true]{background:#ffffff30}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #89ffff;outline-offset:3px}
-main{top:42%;left:8vw;transform:translateY(-50%);text-shadow:0 3px 40px #340f3a73}
+main{top:34%;left:7vw;transform:translateY(-50%);text-shadow:0 3px 40px #340f3a73}
 .kicker,#chapter,#hint{font-size:11px;text-transform:uppercase;letter-spacing:.23em;font-weight:650;gap:14px}
 .kicker i{width:30px;background:currentColor;height:1px}
 h1{font:normal clamp(74px,10vw,202px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.072em;margin:.12em 0 .29em -.04em}
