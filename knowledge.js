@@ -5,7 +5,7 @@ export const links = {
   phone: ["Call Cory", "tel:+17012903882"],
   linkedin: ["LinkedIn", "https://www.linkedin.com/in/cory-zastoupil/"],
   github: ["GitHub", "https://github.com/CoryZGithub"],
-  copilot: ["Try AccountCopilot", "https://coryzgithub.github.io/accountcopilot/"],
+  copilot: ["Try AccountCopilot", "https://coryzastoupil.dev/accountcopilot/"],
   code: ["Source code", "https://github.com/CoryZGithub/accountcopilot"],
   award: ["HackaBull award", "https://devpost.com/software/u-bot-interview-bot"],
   ubot: ["U-Bot source", "https://github.com/CoryZGithub/U_Bot"],
