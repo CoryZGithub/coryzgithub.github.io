@@ -9,11 +9,11 @@
 <link rel="canonical" href="https://coryzastoupil.dev/leviathan/">
 <meta property="og:image" content="https://coryzastoupil.dev/leviathan/bay.webp">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="./bay.css?v=tampa">
-<script type="module" src="./bay.js?v=tampa"></script>
+<link rel="stylesheet" href="./bay.css?v=fly1">
+<script type="module" src="./bay.js?v=fly1"></script>
 </head>
 <body>
-<canvas id="world" aria-label="A robot overlooks Tampa Bay at sunset. After dark, a luminous manta rises from the water."></canvas>
+<canvas id="world" tabindex="-1" aria-label="A robot overlooks Tampa Bay at sunset. After dark, a luminous manta rises from the water."></canvas>
 <header>
   <a href="../#projects"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span>Cory Zastoupil</span></a>
   <div>
@@ -25,7 +25,10 @@
 <main>
   <div class="kicker"><i></i> Tampa Bay &nbsp; / &nbsp; Florida</div>
   <h1>Leviathan</h1>
+  <div class="launch">
+  <a class="takeoff" href="#flight"><svg viewBox="0 0 24 24"><path d="M2 12Q10 8 12 3Q14 8 22 12Q14 12 12 21Q10 12 2 12Z" fill="currentColor"/></svg>Fly Tampa</a>
   <button id="begin" disabled><svg viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z" fill="currentColor"/></svg><span>Loading the bay…</span></button>
+  </div>
 </main>
 <aside id="panel" hidden>
   <h2>Behind the scenes</h2>
@@ -33,8 +36,17 @@
   <output id="stats"></output>
   <label><input type="checkbox" id="mesh"> Wireframe</label>
   <label><input type="checkbox" id="light" checked> Glow</label>
-  <label><input type="checkbox" id="free"> Orbit camera</label>
-  <p>Drag to look around in orbit mode. Otherwise, move your pointer or touch the sky to guide the manta.</p>
+  <label id="orbitLabel"><input type="checkbox" id="free"> Orbit camera</label>
+  <p id="orbitHelp">Drag to look around in orbit mode. Otherwise, move your pointer or touch the sky to guide the manta.</p>
+  <div id="flightHelp" hidden>
+    <p>Drag to turn, climb or dive. On a keyboard use A and D to turn, W and S to climb and dive, or the arrow keys. Hold Shift to boost. Press Space to hover or R to reset.</p>
+    <p>The manta clears rooftops automatically and turns back at the edge of the map.</p>
+    <p class="credits">A stylized downtown using simplified and adjusted
+      <a href="https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24" target="_blank" rel="noopener">USA Structures</a>
+      by Oak Ridge National Laboratory and FEMA Geospatial Response Office
+      (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>),
+      with roads and water from the <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2025.html" target="_blank" rel="noopener">U.S. Census Bureau, TIGER/Line 2025</a>.</p>
+  </div>
   <button id="close">Close</button>
 </aside>
 <footer hidden>
@@ -43,7 +55,25 @@
   <input type="range" aria-label="Journey progress" min="0" max="1000" value="0" id="seek">
   <button id="restart" aria-label="Restart" title="Restart"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button>
 </footer>
-<div id="hint" hidden>Move to guide the manta</div>
+<div id="hint" hidden><a class="takeoff" href="#flight">Take flight <span aria-hidden="true">&#8599;</span></a></div>
+<div id="hud" hidden>
+  <div class="flightbar">
+    <a href="#journey" title="Return to the guided journey"><svg viewBox="0 0 24 24"><path d="M20 7H8a5 5 0 0 0 0 10h10M15 2l5 5-5 5"/></svg>Journey</a>
+    <button id="day" title="Change time of day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></svg><span>Blue hour</span></button>
+  </div>
+  <div class="telemetry">
+    <div class="compass"><canvas id="radar" width="260" height="260" aria-label="Flight map, north up"></canvas><b>N</b></div>
+    <div><strong id="place">Hillsborough River</strong>
+    <div class="readings"><span id="alt" aria-label="Altitude"></span><i></i><span id="velocity" aria-label="Speed"></span></div></div>
+  </div>
+  <div id="guide"><span>Drag to steer</span><span class="desktop"> &middot; WASD or arrows &middot; Shift to boost</span></div>
+  <div class="flightbuttons">
+    <button id="homeFlight" aria-label="Reset flight" title="Reset flight (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button>
+    <button id="hover" title="Hover or resume (Space)">Hover</button>
+    <button id="boost" title="Hold to boost (Shift)"><svg viewBox="0 0 24 24"><path d="m5 13 7-7 7 7m-14 6 7-7 7 7"/></svg>Boost</button>
+  </div>
+</div>
+<div id="stick" hidden><i></i></div>
 <div id="fallback" hidden>WebGL 2 is unavailable. Here’s a glimpse of the flight.</div>
 <noscript>Enable JavaScript for the interactive journey.</noscript>
 </body></html>

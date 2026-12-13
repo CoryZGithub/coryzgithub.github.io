@@ -271,7 +271,7 @@ export const facts = {
   leviathan: {
     ask: "How did Cory build Leviathan?",
     matches: "leviathan|manta|manta ray|three.js|three js|webgl|3d project|glsl|3d graphics",
-    answer: "Leviathan is an interactive Tampa Bay sunset. Cory modeled the robot, dock and manta in JavaScript and wrote GLSL shaders for the ocean, atmosphere and wing motion. Play the journey, then move your pointer to steer. The layers menu shows the wireframe and frame rate.",
+    answer: "In Leviathan, fly a celestial manta around downtown Tampa. Drag to steer or use WASD to turn, climb and dive. Cory built the city with public map data and Three.js, with GLSL shaders for the water, sky and wings. You can also watch the sunset from the dock in the guided journey.",
     sources: ["leviathan"], next: ["projects", "anime"]
   },
   projects: {
