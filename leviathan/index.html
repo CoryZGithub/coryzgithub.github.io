@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://coryzastoupil.dev/leviathan/bay.webp">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="./bay.css?v=city3">
-<script type="module" src="./bay.js?v=soar1"></script>
+<script type="module" src="./bay.js?v=soar2"></script>
 </head>
 <body>
 <canvas id="world" tabindex="-1" aria-label="A robot overlooks Tampa Bay at sunset. After dark, a luminous manta rises from the water."></canvas>
@@ -22,7 +22,7 @@
     <button id="full" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
   </div>
 </header>
-<main>
+<main hidden>
   <div class="kicker"><i></i> Tampa Bay &nbsp; / &nbsp; Florida</div>
   <h1>Leviathan</h1>
   <div class="launch">
@@ -41,6 +41,7 @@
   <div id="flightHelp" hidden>
     <p>Drag to turn, climb or dive. On a keyboard use A and D to turn, W and S to climb and dive, or the arrow keys. Hold Shift to boost. Press Space to hover or R to reset.</p>
     <p>Open Places with M to choose a view. At a landmark, press Resume to fly. The manta clears rooftops automatically and turns back at the edge of the map.</p>
+    <button id="replayTakeoff" class="takeoff" hidden>Replay takeoff</button>
     <p class="credits">A stylized downtown using simplified and adjusted
       <a href="https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24" target="_blank" rel="noopener">USA Structures</a>
       by Oak Ridge National Laboratory and FEMA Geospatial Response Office
