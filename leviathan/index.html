@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07122b">
+<title>Leviathan · Cory Zastoupil</title>
+<meta name="description" content="Guide a celestial manta over Tampa Bay in a real-time Three.js experience by Cory Zastoupil.">
+<link rel="canonical" href="https://coryzastoupil.dev/leviathan/">
+<meta property="og:image" content="https://coryzastoupil.dev/leviathan/bay.webp">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="./bay.css">
+<script type="module" src="./bay.js"></script>
+</head>
+<body>
+<canvas id="world" aria-label="A robot overlooks Tampa Bay at sunset. After dark, a luminous manta rises from the water."></canvas>
+<header>
+  <a href="../#projects"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span>Cory Zastoupil</span></a>
+  <div>
+    <button id="audio" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-8v6"/></svg><span>Sound off</span></button>
+    <button id="tools" aria-label="Behind the scenes" title="Behind the scenes" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg></button>
+    <button id="full" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+  </div>
+</header>
+<main>
+  <div class="kicker"><i></i> Tampa Bay &nbsp; / &nbsp; Florida</div>
+  <h1>Leviathan</h1>
+  <button id="begin" disabled><svg viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z" fill="currentColor"/></svg><span>Loading the bay…</span></button>
+</main>
+<aside id="panel" hidden>
+  <h2>Behind the scenes</h2>
+  <p>Three.js · WebGL 2 · GLSL</p>
+  <output id="stats"></output>
+  <label><input type="checkbox" id="mesh"> Wireframe</label>
+  <label><input type="checkbox" id="light" checked> Glow</label>
+  <label><input type="checkbox" id="free"> Orbit camera</label>
+  <p>Drag to look around in orbit mode. Otherwise, move your pointer or touch the sky to guide the manta.</p>
+  <button id="close">Close</button>
+</aside>
+<footer hidden>
+  <button id="toggle" aria-label="Play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="m7 4 12 8-12 8z"/></svg></button>
+  <div id="chapter">01 &nbsp; Dusk</div>
+  <input type="range" aria-label="Journey progress" min="0" max="1000" value="0" id="seek">
+  <button id="restart" aria-label="Restart" title="Restart"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button>
+</footer>
+<div id="hint" hidden>Move to guide the manta</div>
+<div id="fallback" hidden>WebGL 2 is unavailable. Here’s a glimpse of the flight.</div>
+<noscript>Enable JavaScript for the interactive journey.</noscript>
+</body></html>

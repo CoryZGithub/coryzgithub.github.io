@@ -5,6 +5,21 @@ import { answerQuestion, countEvent } from './chat.js';
 const $ = s => document.querySelector(s);
 const dialog = $('#chat'), log = $('.log'), suggestions = $('.suggestions');
 const homeInput = $('#ask input'), chatInput = $('#chat input');
+const preview=$('.leviathan video');
+if(preview && 'IntersectionObserver' in window && !navigator.connection?.saveData) {
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let visible=false;
+  function syncPreview(){
+    if(visible && !reduce.matches && !document.hidden) preview.play().catch(()=>{});
+    else preview.pause();
+  }
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    syncPreview();
+  }).observe(preview);
+  reduce.addEventListener('change',syncPreview);
+  document.addEventListener('visibilitychange',syncPreview);
+}
 const menu = $('.menu'), nav = $('#nav');
 const speech = window.speechSynthesis;
 let topic = null, timer, recognizer, reading, pending;

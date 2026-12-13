@@ -78,6 +78,10 @@ h1 span,h2 span{color:var(--blue)}
 .cover{display:block;position:relative;width:100%;aspect-ratio:1.78;overflow:hidden;border-radius:21px;isolation:isolate;margin-bottom:26px}
 .cloud{background:linear-gradient(124deg,#80b5fa,#cbe7ff 60%,#99caff)}
 .anime{background:linear-gradient(135deg,#c0a3fc,#fad2f1 63%,#f9b3d9)}
+.projects .leviathan{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:inherit;align-items:center}
+.leviathan .cover{margin:0;background:#101634}
+.leviathan video{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:800px){.projects .leviathan{grid-template-columns:1fr;gap:22px}}
 .cover img{position:absolute;top:12%;width:86%;left:7%;height:auto;min-height:88%;object-position:center top;object-fit:cover;border-radius:11px 11px 0 0;box-shadow:0 10px 35px #30366c42,0 0 0 1px #2c46841a;transition:transform .35s}
 .cover:hover img{transform:translateY(-2%) scale(1.025)}
 h3{font-size:clamp(1.5rem,1.98vw,1.85rem);font-weight:720;letter-spacing:-.045em}

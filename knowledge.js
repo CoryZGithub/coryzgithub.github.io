@@ -9,6 +9,7 @@ export const links = {
   code: ["Source code", "https://github.com/CoryZGithub/accountcopilot"],
   award: ["HackaBull award", "https://devpost.com/software/u-bot-interview-bot"],
   ubot: ["U-Bot source", "https://github.com/CoryZGithub/U_Bot"],
+  leviathan: ["Launch Leviathan", "/leviathan/"],
   anime: ["Try the tier list", "https://anitiers.com/"],
 };
 
@@ -267,11 +268,17 @@ export const facts = {
     answer: "Cory earned a Bachelor of Science in Computer Science at the University of South Florida.",
     sources: ["resume"], next: ["experience", "projects"]
   },
+  leviathan: {
+    ask: "How did Cory build Leviathan?",
+    matches: "leviathan|manta|manta ray|three.js|three js|webgl|3d project|glsl|3d graphics",
+    answer: "Leviathan is an interactive Tampa Bay sunset. Cory modeled the robot, dock and manta in JavaScript and wrote GLSL shaders for the ocean, atmosphere and wing motion. Play the journey, then move your pointer to steer. The layers menu shows the wireframe and frame rate.",
+    sources: ["leviathan"], next: ["projects", "anime"]
+  },
   projects: {
     ask: "What has he built?",
     matches: "show me his work|projects|examples|what has he built|which apps has he made|what did he build|what kind of projects has he done|show me what you made|show projects|what has cory built|what have you built|portfolio|apps|what did you build|side project|personal project|demos|what has he made|what do you build|built anything|show me something|examples of his work",
-    answer: "Try AccountCopilot to see an AI assistant explain a sample bill with citations, or open the Anime Tier List Generator to rearrange a watchlist and save the ranking to AniList. The projects show how Cory approaches both AI systems and interactive web apps.",
-    sources: ["copilot", "anime"], next: ["copilot", "hackathon", "scoring"]
+    answer: "Try AccountCopilot to see an AI assistant explain a sample bill with citations, or open the Anime Tier List Generator to rearrange a watchlist and save the ranking to AniList. In Leviathan, guide a celestial manta over Tampa Bay in 3D.",
+    sources: ["copilot", "anime", "leviathan"], next: ["copilot", "leviathan", "scoring"]
   },
   copilot: {
     ask: "How does AccountCopilot work?",

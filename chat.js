@@ -13,6 +13,8 @@ export function countEvent(event,client=navigator,send=fetch) {
 // The two most recent turns provide context for follow-ups. Keep everything
 // in memory. No visitor profile, browser storage or chat transcript database.
 export async function answerQuestion(question, topic, history, signal, send=fetch) {
+  // These answers and links ship with the scene, independently of the remote assistant.
+  if (/\b(leviathan|manta|webgl|glsl|three[. ]js)\b/i.test(question)) return answerLocally(question,topic);
   const timeout = setTimeoutController(signal);
   try {
     const response = await send(endpoint, {
