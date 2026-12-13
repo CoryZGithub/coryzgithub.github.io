@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07122b">
 <title>Leviathan II &middot; Tampa After Dark · Cory Zastoupil</title>
-<meta name="description" content="Guide a celestial manta from downtown Tampa to the University of South Florida in a real-time Three.js experience by Cory Zastoupil.">
+<meta name="description" content="Explore downtown Tampa, USF and Indian Rocks Beach on a celestial manta in a real-time Three.js experience by Cory Zastoupil.">
 <link rel="canonical" href="https://coryzastoupil.dev/leviathan/">
 <meta property="og:image" content="https://coryzastoupil.dev/leviathan/bay.webp">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="./bay.css?v=north1">
-<script type="module" src="./bay.js?v=north1"></script>
+<link rel="stylesheet" href="./bay.css?v=passage1">
+<script type="module" src="./bay.js?v=passage1"></script>
 </head>
 <body>
 <canvas id="world" tabindex="-1" aria-label="A robot overlooks Tampa Bay at sunset. After dark, a luminous manta rises from the water."></canvas>
@@ -42,7 +42,7 @@
   <div id="flightHelp" hidden>
     <p>Drag to turn, climb or dive. On a keyboard use A and D to turn, W and S to climb and dive, or the arrow keys. Hold Shift to boost. Press H to hover or R to reset. Press Space for Resonance. The wave recharges in eight seconds.</p>
     <p>Press T or tap the sky name to cycle through Midnight, Golden hour, Florida storm, Dreamscape and Blue hour. Climb through the clouds above 290 m. Turn on sound to hear the harbor.</p>
-    <p>Open Places with M to choose a view. Press U to fly to USF. Steer to take over. At a landmark, press Resume to fly. The manta clears rooftops automatically and turns back at the edge of the map.</p>
+    <p>Fly to the edge to cross into the next area. Turn back or tap Stay to keep exploring. Open Places with M for all three areas and nearby landmarks. Press U for USF or B for the beach. If you arrive in a hover, press Resume or hold Shift.</p>
     <button id="replayTakeoff" class="takeoff" hidden>Replay takeoff</button>
     <p class="credits">A stylized Tampa using simplified and adjusted
       <a href="https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24" target="_blank" rel="noopener">USA Structures</a>
@@ -51,7 +51,7 @@
       with simplified streets, parks, neighborhoods and additional buildings from
       <a href="https://arcgis.tampagov.net/arcgis/rest/services/OpenData" target="_blank" rel="noopener">City of Tampa GIS</a>
       and water from the <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2025.html" target="_blank" rel="noopener">U.S. Census Bureau, TIGER/Line 2025</a>.</p>
-    <p class="credits">North Tampa uses USGS, USDA, The National Map &mdash; <a href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer" target="_blank" rel="noopener">NAIP orthoimagery</a>. Contains modified <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/" target="_blank" rel="noopener">Copernicus Sentinel data (2026)</a>. Campus reference from <a href="https://www.usf.edu/facilities/facilities-information-services/maps.aspx" target="_blank" rel="noopener">USF</a>. Heights and details are approximate.</p>
+    <p class="credits">USF and Indian Rocks Beach use USGS, USDA, The National Map &mdash; <a href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer" target="_blank" rel="noopener">NAIP orthoimagery</a>. Contains modified <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/" target="_blank" rel="noopener">Copernicus Sentinel data (2026)</a>. Campus reference from <a href="https://www.usf.edu/facilities/facilities-information-services/maps.aspx" target="_blank" rel="noopener">USF</a>. Heights and details are approximate.</p>
   </div>
   <button id="close">Close</button>
 </aside>
@@ -67,10 +67,10 @@
 </div>
 <div id="surveyStatus" role="status" hidden></div>
 <div id="hud" hidden>
-  <button id="guiding" hidden title="Stop guided flight (U)"><span></span> &nbsp;·&nbsp; Take control</button>
+  <button id="guiding" hidden title="Turn back and stay here"><span></span> &nbsp;·&nbsp; Stay here</button>
   <div class="flightbar">
     <a href="#journey" title="Return to the guided journey"><svg viewBox="0 0 24 24"><path d="M20 7H8a5 5 0 0 0 0 10h10M15 2l5 5-5 5"/></svg>Journey</a>
-    <a id="berth" href="#port">Port</a>
+    <a id="berth" href="#usf">USF ↗</a>
     <button id="destinations" title="Choose a landmark (M)" aria-haspopup="dialog" aria-controls="places" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></svg>Places</button>
     <button id="day" title="Change sky and weather (T)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></svg><span aria-live="polite">Midnight</span></button>
   </div>
@@ -79,7 +79,7 @@
     <div><strong id="place">Hillsborough River</strong>
     <div class="readings"><span id="alt" aria-label="Altitude"></span><i></i><span id="velocity" aria-label="Speed"></span></div></div>
   </div>
-  <div id="guide"><span>Drag to steer</span><span class="desktop"> &middot; WASD or arrows &middot; Shift to boost &middot; Space to pulse</span></div>
+  <div id="guide"><span>Drag to steer · Fly to the edge to travel</span><span class="desktop"> &middot; WASD or arrows &middot; Shift to boost &middot; Space to pulse</span></div>
   <div class="flightbuttons">
     <button id="homeFlight" aria-label="Reset flight" title="Reset flight (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button>
     <button id="pulse" title="Resonance (Space)" aria-label="Resonance (Space)" aria-keyshortcuts="Space"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M7.76 7.76a6 6 0 0 0 0 8.48m8.48 0a6 6 0 0 0 0-8.48M5 5a10 10 0 0 0 0 14m14 0a10 10 0 0 0 0-14"/></svg><span>Resonance</span></button>
@@ -90,14 +90,10 @@
 <dialog id="places" aria-labelledby="places-title">
   <div class="directory">
     <div class="directory-title">
-      <h2 id="places-title">Explore Tampa</h2>
+      <h2 id="places-title">Explore Tampa Bay</h2>
       <button class="dismiss" aria-label="Close map"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
-    <div class="regions">
-      <button id="centralTab" aria-pressed="true">Downtown</button>
-      <button id="northTab" aria-pressed="false" disabled>Loading north…</button>
-      <button id="tour" disabled title="Guided flight to campus (U)">Fly to USF <svg viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></svg></button>
-    </div>
+    <div class="regions" aria-label="Travel to a destination"></div>
     <div class="overview"><canvas width="1048" height="752" aria-label="Downtown Tampa and the waterfront, north up"></canvas><span aria-hidden="true">N</span></div>
     <nav aria-label="Fly to a place"></nav>
   </div>
