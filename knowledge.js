@@ -17,7 +17,7 @@ export const facts = {
   bio: {
     ask: "Who is Cory?",
     matches: "who is cory|who are you|tell me about yourself|about him|about cory|summarize cory|introduce yourself|introduction|background|overview|elevator pitch|what do you do|what does he do|what does cory do|what kind of work does cory do|what does he do for a living|what is his profession|what is his specialty|give me a summary|describe him|who is this guy|who am i talking to|cory zastoupil|tell me about you",
-    answer: "Cory Zastoupil is a software engineer in Tampa who builds systems that take repetitive work off people’s plates. He also built AccountCopilot, an AI assistant that explains sample invoices and shows its sources.",
+    answer: "Cory Zastoupil is a full-stack software engineer who builds systems that take repetitive work off people’s plates. He also built AccountCopilot, an AI assistant that explains sample invoices and shows its sources.",
     sources: ["resume", "copilot"], next: ["strengths", "motivation", "experience"]
   },
   motivation: {

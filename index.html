@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cory Zastoupil · Full-stack Software Engineer</title>
-  <meta name="description" content="Meet Cory Zastoupil, a full-stack software engineer in Tampa. Try his projects, ask about his work in AI and automation, or get in touch.">
+  <meta name="description" content="Cory Zastoupil is a full-stack software engineer who builds AI tools and automates repetitive work. Try his projects, ask his assistant, or get in touch.">
   <link rel="canonical" href="https://coryzastoupil.dev/">
   <meta name="theme-color" content="#e4f4ff">
   <meta property="og:title" content="Cory Zastoupil · Software Engineer">
@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://coryzastoupil.dev/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Cory Zastoupil, software engineer in Tampa, Florida. Full-stack development and applied AI.">
+  <meta property="og:image:alt" content="Cory Zastoupil, software engineer. Full-stack development and applied AI.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://coryzastoupil.dev/share.png">
   <script type="application/ld+json">
@@ -37,7 +37,7 @@
   </script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/tampa.webp" as="image" fetchpriority="high">
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/main.js"></script>
 </head>
@@ -74,6 +74,7 @@
         <a href="https://github.com/CoryZGithub" aria-label="GitHub" target="_blank" rel="noopener"><svg><use href="#github"/></svg></a>
         <a href="https://www.linkedin.com/in/cory-zastoupil/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg><use href="#linkedin"/></svg></a>
       </div>
+      <button class="theme" type="button" aria-label="Night mode" hidden></button>
       <a class="button contact" href="#contact"><svg><use href="#mail"/></svg>Get in touch</a>
       <button class="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
     </header>
@@ -107,19 +108,19 @@
     </div>
     <div class="projects">
       <article class="leviathan">
-        <a class="cover" href="/leviathan/#flight" aria-label="Fly over downtown Tampa">
+        <a class="cover" href="/leviathan/#flight" aria-label="Start free flight in Leviathan">
           <video muted loop playsinline preload="none" poster="/leviathan/bay.webp" width="768" height="432" aria-label="A manta traced in constellations glides over Tampa Bay">
             <source src="/leviathan/flight.webm" type="video/webm">
           </video>
         </a>
         <div>
           <h3>Leviathan</h3>
-          <p>The little robot at the top of this page has company. Fly a giant manta above downtown Tampa, skim the river or watch the sunset from the dock.</p>
+          <p>I used Three.js and public map data to recreate downtown Tampa in 3D. Guide a giant manta over the skyline, skim the river or watch the sunset from the dock.</p>
           <details class="decision"><summary>How the wings move<svg><use href="#plus"/></svg></summary>
             <p>I built the manta from curved cross sections. A wave travels from its body to each wingtip, and the same shader moves the particles that trail behind it. Open the layers menu during flight to see the wireframe.</p>
           </details>
           <ul class="tags"><li>Three.js</li><li>WebGL 2</li><li>GLSL</li><li>Web Audio</li></ul>
-          <div class="actions"><a class="button" href="/leviathan/#flight">Fly Tampa</a>
+          <div class="actions"><a class="button" href="/leviathan/#flight">Start free flight</a>
             <a class="more" href="/leviathan/#journey">Watch the journey</a></div>
         </div>
       </article>
@@ -172,7 +173,7 @@
   </section>
   <section class="wrap section split" id="about">
     <h2>About me<span>.</span></h2>
-    <div><p>I’m Cory, a software engineer based in Tampa, Florida. I earned my B.S. in Computer Science at the University of South Florida.</p><p>Working directly with people who use my software shapes what I build. When a customer asks why an invoice changed, I want them to see the math and check the source. That’s the idea behind AccountCopilot.</p>
+    <div><p>I’m Cory, a software engineer with a B.S. in Computer Science from the University of South Florida. My favorite part of building software is seeing someone get hours of their week back.</p><p>Working directly with people who use my software shapes what I build. When a customer asks why an invoice changed, I want them to see the math and check the source. That’s the idea behind AccountCopilot.</p>
     <button class="more" data-question="Tell me about Cory’s background."><img src="/bot.svg" width="28" height="28" alt="">Ask about my background</button></div>
   </section>
   <footer id="contact">
