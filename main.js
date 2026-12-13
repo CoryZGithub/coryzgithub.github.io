@@ -1,6 +1,6 @@
 import { facts, links } from './knowledge.js';
 import { answerLocally } from './retrieve.js';
-import { answerQuestion } from './chat.js';
+import { answerQuestion, countEvent } from './chat.js';
 
 const $ = s => document.querySelector(s);
 const dialog = $('#chat'), log = $('.log'), suggestions = $('.suggestions');
@@ -9,6 +9,21 @@ const menu = $('.menu'), nav = $('#nav');
 const speech = window.speechSynthesis;
 let topic = null, timer, recognizer, reading, pending;
 const history = [];
+const track=event=>{
+  if(location.origin==='https://coryzastoupil.dev') countEvent(event);
+};
+const destinations=new Map(['resume','copilot','anime','email','phone'].map(key=>[new URL(links[key][1],location.origin).href,key]));
+document.addEventListener('click',e=>{
+  const event=destinations.get(e.target.closest('a')?.href);
+  if(event) track(event);
+});
+$('#automation details').addEventListener('toggle',e=>{if(e.target.open) track('case_study')});
+if(document.visibilityState==='visible') track('view');
+else document.addEventListener('visibilitychange',function onVisible(){
+  if(document.visibilityState!=='visible') return;
+  document.removeEventListener('visibilitychange',onVisible);
+  track('view');
+});
 function element(tag, label, style) {
   const node = document.createElement(tag);
   if (label) node.textContent = label;
@@ -113,6 +128,7 @@ async function ask(text, suggested=false) {
   recognizer?.abort();
   openChat();
   if(!question || pending) return;
+  track(suggested?'suggestion':'chat');
   homeInput.value=chatInput.value='';
   log.append(element('div',question,'question message'));
   let result;

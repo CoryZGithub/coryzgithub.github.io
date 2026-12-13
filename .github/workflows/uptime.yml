@@ -1,0 +1,59 @@
+name: Portfolio availability
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+permissions: {}
+concurrency:
+  group: portfolio-availability
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check public pages, downloads and assistant
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, json, time, urllib.request
+          origin = "https://coryzastoupil.dev"
+          assistant = "https://ask-cory.cleanvenus1026.chatgpt.site/api/"
+          checks = {
+              origin + "/": b"Cory Zastoupil",
+              origin + "/Cory-Zastoupil-Resume.pdf": b"%PDF-",
+              origin + "/main.js": b"answerQuestion",
+              origin + "/accountcopilot/": b"AccountCopilot",
+              "https://anitiers.com/": b"AniList",
+              assistant + "events": None,
+              assistant + "chat": None,
+          }
+          def check(url):
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request(url)
+                      if url == assistant + "chat":
+                          req = urllib.request.Request(url, method="OPTIONS", headers={
+                              "Origin": origin, "Access-Control-Request-Method": "POST",
+                              "Access-Control-Request-Headers": "Content-Type"})
+                      with urllib.request.urlopen(req, timeout=35) as response:
+                          if url == assistant + "chat":
+                              ok = response.status == 204 and response.headers.get("Access-Control-Allow-Origin") == origin
+                          elif url == assistant + "events":
+                              ok = json.load(response).get("ready") is True
+                          else:
+                              ok = checks[url] in response.read(500000)
+                          if not ok:
+                              raise ValueError("Unexpected response")
+                      print("OK", url)
+                      return True
+                  except Exception as error:
+                      print(url, str(error))
+                      if attempt < 2:
+                          time.sleep(10)
+              print("::error::Availability check failed for " + url)
+              return False
+          with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
+              results = list(pool.map(check, checks))
+          raise SystemExit(0 if all(results) else 1)
+          PY

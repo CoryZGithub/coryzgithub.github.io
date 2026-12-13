@@ -3,6 +3,13 @@ import {answerLocally} from './retrieve.js';
 
 const endpoint = 'https://ask-cory.cleanvenus1026.chatgpt.site/api/chat';
 
+export function countEvent(event,client=navigator,send=fetch) {
+  if(client.doNotTrack==='1' || client.globalPrivacyControl || client.webdriver) return;
+  const url=new URL('events',endpoint);
+  url.searchParams.set('event',event);
+  send(url,{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
+}
+
 // The two most recent turns provide context for follow-ups. Keep everything
 // in memory. No visitor profile, browser storage or chat transcript database.
 export async function answerQuestion(question, topic, history, signal, send=fetch) {
