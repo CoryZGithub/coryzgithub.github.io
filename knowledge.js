@@ -7,7 +7,7 @@ export const links = {
   github: ["GitHub", "https://github.com/CoryZGithub"],
   copilot: ["Try AccountCopilot", "https://coryzgithub.github.io/accountcopilot/"],
   code: ["Source code", "https://github.com/CoryZGithub/accountcopilot"],
-  anime: ["Try the tier list", "https://anime-tierlist-generator.onrender.com/"],
+  anime: ["Try the tier list", "https://anitiers.com/"],
 };
 
 export const facts = {
